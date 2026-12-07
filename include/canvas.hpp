@@ -1,12 +1,12 @@
 #pragma once
 #include "common.hpp"
 #include <cstddef>
+#include <stack>
 
 class Canvas // lines and canvas size determine spacing size
 {
     private:
         RenderTexture2D rt2d;
-    public:
     // Canvas
         Vec2i pos;
         float width, height;
@@ -29,7 +29,8 @@ class Canvas // lines and canvas size determine spacing size
         const char* exportPath;
         Image exportedPhoto;
         Texture2D txExportedPhoto;
-        
+    public:
+        std::stack<Rectangle> pts;
     Canvas()
     {
         
@@ -91,13 +92,17 @@ class Canvas // lines and canvas size determine spacing size
     }
     Vec2 localize()
     {
-        const Vec2 m = GetMousePosition();
+        const Vec2 m = MPOS;
         const float mx = m.x - pos.x;
         const float my = m.y - pos.y;
         const float x = mx*(width/dst.width);
         const float y = my*(height/dst.height);
-        const Vec2 translated_mouse_pos = {.x = x, .y = y};
-        return translated_mouse_pos;
+        const Vec2 local_pos = {.x = x, .y = y}; 
+        return local_pos; 
+    }
+    Rectangle toLocalRect(Vec2 local_pt)
+    {
+        // reconile local_pt to a rectangle in the grid
     }
     void draw()
     {
@@ -105,7 +110,16 @@ class Canvas // lines and canvas size determine spacing size
             ClearBackground(bgColor);
             drawGrid();
             Vec2 m = localize();
-            DrawCircle(m.x, m.y, 10, RED);
+            if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+            {
+                
+            }
+            if(IsMouseButtonPressed(KEY_U)) pts.pop();
+            for (size_t i = 0; i < pts.size(); i++)
+            {
+                DrawRectangle()
+            }
+            
             //DrawTexture(txImportedPhoto, pos.x, pos.y, WHITE);
         EndTextureMode();
         DrawTexturePro(rt2d.texture, src, dst, {0}, 0, WHITE);
