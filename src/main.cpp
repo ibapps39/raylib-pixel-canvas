@@ -29,6 +29,7 @@ int main(void)
         BeginDrawing();
         ClearBackground(BLACK);
             c0.draw();
+            if(IsKeyPressed(KEY_P)) c0.print();
         EndDrawing();
     }
     
